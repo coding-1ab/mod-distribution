@@ -102,14 +102,17 @@ async fn get_curse_url(
         return Err(Status::NotFound);
     }
 
+    let url = format!(
+        "https://api.curseforge.com/v1/mods/{}/files/{}",
+        project_id, file_id
+    );
+    rocket::info!("Curse URL: {}", url);
+    rocket::info!("Curse key: {}", &curse_handler.key);
     let curse_response = match curse_handler
         .client
         .request(
             Method::GET,
-            format!(
-                "https://api.curseforge.com/v1/mods/{}/files/{}",
-                project_id, file_id
-            ),
+            url,
         )
         .header("x-api-key", &curse_handler.key)
         .header("Accept", "application/json")
