@@ -1,12 +1,12 @@
 mod curse_response;
-mod curse_url;
+mod curse_download;
 mod registry;
 
 #[macro_use]
 extern crate rocket;
 
 use crate::curse_response::CurseResponse;
-use crate::curse_url::CurseUrl;
+use crate::curse_download::CurseDownloadInfo;
 use crate::registry::{ModSource, Registry};
 use reqwest::{Client, Method};
 use rocket::State;
@@ -82,7 +82,7 @@ async fn get_curse_url(
     project_id: u64,
     file_id: u64,
     shared: &State<SharedState>,
-) -> Result<Json<CurseUrl>, Status> {
+) -> Result<Json<CurseDownloadInfo>, Status> {
     let Some(curse_handler) = &shared.curse_handler else {
         return Err(Status::NotFound);
     };
@@ -158,8 +158,9 @@ async fn get_curse_url(
     }
     .clone();
     let url = file_info.data.download_url;
+    let file_name = file_info.data.file_name;
 
-    Ok(Json(CurseUrl { url, hash }))
+    Ok(Json(CurseDownloadInfo { file_name, url, hash }))
 }
 
 #[get("/<file_name>")]

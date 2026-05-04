@@ -1,6 +1,6 @@
 use rocket::serde::{Deserialize, Serialize};
 use rocket::tokio::fs;
-use serde_hex::{CompactPfx, SerHex};
+use serde_hex::{Compact, SerHex};
 use std::io;
 use std::path::Path;
 
@@ -107,8 +107,9 @@ impl Registry {
 #[serde(crate = "rocket::serde")]
 pub struct ModEntry {
     file_name: String,
-    #[serde(with = "SerHex::<CompactPfx>")]
+    #[serde(with = "SerHex::<Compact>")]
     crc: u32,
+    #[serde(skip_serializing_if = "Option::is_none")]
     asset_source: Option<ModSource>,
 }
 
