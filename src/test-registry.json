@@ -1,0 +1,171 @@
+{
+  "built_mods": [
+    {
+      "file_name": "create-aeronautics-bundled-1.21.1-1.0-SNAPSHOT-trimmed.jar",
+      "crc": "a4631f7a",
+      "asset_source": {
+        "version": "YhZLrAFC",
+        "type": "modrinth"
+      }
+    },
+    {
+      "file_name": "appleskin-neoforge-1.0-SNAPSHOT.jar",
+      "crc": "8d95fd73"
+    },
+    {
+      "file_name": "veil-neoforge-1.21.1-1.0-SNAPSHOT.jar",
+      "crc": "f009b74c"
+    },
+    {
+      "file_name": "createstockbridge-1.21.1-1.0-SNAPSHOT.jar",
+      "crc": "dff2a9c2"
+    },
+    {
+      "file_name": "cc-tweaked-1.21.1-forge-1.0-SNAPSHOT.jar",
+      "crc": "669655a6"
+    },
+    {
+      "file_name": "iteminteractions-1.0-SNAPSHOT.jar",
+      "crc": "6f8259a1"
+    },
+    {
+      "file_name": "solcarrot-1.0-SNAPSHOT.jar",
+      "crc": "953b3e52"
+    },
+    {
+      "file_name": "createaddition-1.0-SNAPSHOT.jar",
+      "crc": "1a7da552"
+    },
+    {
+      "file_name": "create-1.21.1-1.0-SNAPSHOT-trimmed.jar",
+      "crc": "3aa70c1b",
+      "asset_source": {
+        "version": "UjX6dr61",
+        "type": "modrinth"
+      }
+    },
+    {
+      "file_name": "mapatlases-1.0-SNAPSHOT.jar",
+      "crc": "9de6c7d9"
+    },
+    {
+      "file_name": "sable-companion-common-1.21.1-1.0-SNAPSHOT.jar",
+      "crc": "45530ba8"
+    },
+    {
+      "file_name": "create-new-age-1.0-SNAPSHOT-trimmed.jar",
+      "crc": "80cab0bf",
+      "asset_source": {
+        "version": "eQ9rbApE",
+        "type": "modrinth"
+      }
+    },
+    {
+      "file_name": "sable-neoforge-1.21.1-1.0-SNAPSHOT.jar",
+      "crc": "99b7278c"
+    },
+    {
+      "file_name": "sable-companion-fabric-1.21.1-1.0-SNAPSHOT.jar",
+      "crc": "cc8bed95"
+    },
+    {
+      "file_name": "create-dragons-plus-1.0-SNAPSHOT.jar",
+      "crc": "d220b5e4"
+    },
+    {
+      "file_name": "appliedenergistics2-1.0-SNAPSHOT.jar",
+      "crc": "8026f325"
+    },
+    {
+      "file_name": "quicksand-1.0-SNAPSHOT.jar",
+      "crc": "de9afb1"
+    },
+    {
+      "file_name": "create_power_loader-1.0-SNAPSHOT.jar",
+      "crc": "65122465"
+    },
+    {
+      "file_name": "create-enchantment-industry-1.0-SNAPSHOT.jar",
+      "crc": "9be02457"
+    },
+    {
+      "file_name": "natures_spirit-1.0-SNAPSHOT-trimmed.jar",
+      "crc": "ae05f0ec",
+      "asset_source": {
+        "version": "MGjl80vc",
+        "type": "modrinth"
+      }
+    },
+    {
+      "file_name": "FarmersDelight-1.0-SNAPSHOT.jar",
+      "crc": "26a2c178"
+    },
+    {
+      "file_name": "create_connected-1.0-SNAPSHOT.jar",
+      "crc": "e07258c6"
+    }
+  ],
+  "extra_mods": [
+    {
+      "version": "ILW6vM7o",
+      "type": "modrinth"
+    },
+    {
+      "version": "6e8GCrLb",
+      "type": "modrinth"
+    },
+    {
+      "version": "EgWWSAhJ",
+      "type": "modrinth"
+    },
+    {
+      "version": "OBp8ltOS",
+      "type": "modrinth"
+    },
+    {
+      "version": "WYcVbsBw",
+      "type": "modrinth"
+    },
+    {
+      "version": "FaNppCJJ",
+      "type": "modrinth"
+    },
+    {
+      "version": "iEE85X0w",
+      "type": "modrinth"
+    },
+    {
+      "version": "yd8FKCmx",
+      "type": "modrinth"
+    },
+    {
+      "version": "6U8JVjdw",
+      "type": "modrinth"
+    },
+    {
+      "version": "yohfFbgD",
+      "type": "modrinth"
+    },
+    {
+      "version": "JZIT5IeN",
+      "type": "modrinth"
+    },
+    {
+      "version": "x7kQWVju",
+      "type": "modrinth"
+    },
+    {
+      "version": "YAcQ6elZ",
+      "type": "modrinth"
+    },
+    {
+      "version": "ouSj7NfF",
+      "type": "modrinth"
+    },
+    {
+      "project_id": 457570,
+      "file_id": 7943180,
+      "type": "curseforge"
+    }
+  ]
+}
