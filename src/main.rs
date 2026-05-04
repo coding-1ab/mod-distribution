@@ -106,8 +106,6 @@ async fn get_curse_url(
         "https://api.curseforge.com/v1/mods/{}/files/{}",
         project_id, file_id
     );
-    rocket::info!("Curse URL: {}", url);
-    rocket::info!("Curse key: {}", &curse_handler.key);
     let curse_response = match curse_handler
         .client
         .request(
