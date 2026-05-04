@@ -5,8 +5,6 @@ mod registry;
 #[macro_use]
 extern crate rocket;
 
-use std::{env, fs};
-use std::env::VarError;
 use crate::curse_response::CurseResponse;
 use crate::curse_url::CurseUrl;
 use crate::registry::{ModSource, Registry};
@@ -15,13 +13,14 @@ use rocket::State;
 use rocket::fs::NamedFile;
 use rocket::http::Status;
 use rocket::serde::json::Json;
-use std::path::{Path};
+use std::env;
+use std::env::VarError;
+use std::path::Path;
 
 struct SharedState {
     registry: Registry,
     built_base_path: String,
     curse_handler: Option<CurseHandler>,
-    extra_mods: Vec<ModSource>,
 }
 
 struct CurseHandler {
@@ -53,17 +52,6 @@ async fn rocket() -> _ {
         .and_then(|i| args.get(i + 1))
         .cloned()
         .unwrap_or(String::from("./built"));
-    let extra_mods: Vec<ModSource> = {
-        let path = args
-            .iter()
-            .position(|arg| arg == "--extras")
-            .and_then(|i| args.get(i + 1))
-            .cloned()
-            .unwrap_or(String::from("./extras.json"));
-
-        let contents = fs::read_to_string(path).unwrap();
-        rocket::serde::json::from_str(&contents).unwrap()
-    };
 
     let curse_handler = curse_key.map(|key| CurseHandler {
         key,
@@ -74,22 +62,22 @@ async fn rocket() -> _ {
         registry,
         built_base_path,
         curse_handler,
-        extra_mods,
     };
 
     rocket::build()
         .mount("/built", routes![send_built_mods])
         .mount("/curseforge", routes![get_curse_url])
         .mount("/registry.json", routes![registry_json])
+        .mount("/", routes![registry_json])
         .manage(shared)
 }
 
-#[get("/registry.json")]
+#[get("/")]
 fn registry_json(state: &State<SharedState>) -> Json<Registry> {
     Json(state.registry.clone())
 }
 
-#[get("/curseforge/<project_id>/<file_id>")]
+#[get("/<project_id>/<file_id>")]
 async fn get_curse_url(
     project_id: u64,
     file_id: u64,
@@ -100,7 +88,7 @@ async fn get_curse_url(
     };
 
     // Only download recognized mods
-    if !shared.extra_mods.iter().any(|extra| {
+    if !shared.registry.extra_mods.iter().any(|extra| {
         let ModSource::CurseForge {
             project_id: extra_project,
             file_id: extra_file,
@@ -166,13 +154,14 @@ async fn get_curse_url(
             );
             return Err(Status::InternalServerError);
         }
-    }.clone();
+    }
+    .clone();
     let url = file_info.data.download_url;
 
     Ok(Json(CurseUrl { url, hash }))
 }
 
-#[get("/built/<file_name>")]
+#[get("/<file_name>")]
 async fn send_built_mods(file_name: &str, shared: &State<SharedState>) -> Option<NamedFile> {
     let path = Path::new(&shared.built_base_path).join(file_name);
     NamedFile::open(path).await.ok()
