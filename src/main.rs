@@ -16,6 +16,7 @@ use rocket::serde::json::Json;
 use std::env;
 use std::env::VarError;
 use std::path::Path;
+use rocket::serde::Deserialize;
 
 struct SharedState {
     registry: Registry,
@@ -53,11 +54,43 @@ async fn rocket() -> _ {
         .cloned()
         .unwrap_or(String::from("./built"));
 
-    let curse_handler = curse_key.map(|key| CurseHandler {
-        key,
-        client: Client::default(),
-    });
     let registry = Registry::generate(&built_base_path).await.unwrap();
+    let random_curse_entry = registry.random_curse_entry();
+
+    let curse_handler = match random_curse_entry {
+        None => None,
+        Some((project_id, file_id)) => {
+            let curse_key = curse_key.expect("Curse Forge entry detected. Curse Forge API key is required!");
+            let client = Client::default();
+
+            let test_url = format!(
+                "https://api.curseforge.com/v1/mods/{project_id}/files/{file_id}/download-url"
+            );
+
+            #[derive(Deserialize, Debug)]
+            #[serde(crate = "rocket::serde")]
+            #[expect(unused)]
+            struct DownloadURLTest {
+                data: String
+            }
+
+            let _: DownloadURLTest = client
+                .get(test_url)
+                .header("x-api-key", &curse_key)
+                .header("Accept", "application/json")
+                .send()
+                .await
+                .unwrap()
+                .json()
+                .await
+                .unwrap();
+
+            Some(CurseHandler {
+                key: curse_key,
+                client,
+            })
+        }
+    };
     let shared = SharedState {
         registry,
         built_base_path,

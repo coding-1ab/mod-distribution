@@ -81,6 +81,27 @@ impl Registry {
             extra_mods,
         })
     }
+    
+    pub fn random_curse_entry(&self) -> Option<(u64, u64)> {
+        let built = self.built_mods.iter().filter_map(|built| {
+            if let Some(ModSource::CurseForge { project_id, file_id }) = &built.asset_source {
+                Some((*project_id, *file_id))
+            } else {
+                None
+            }
+        }).next();
+        if built.is_some() {
+            return built;
+        }
+        
+        self.extra_mods.iter().filter_map(|extra| {
+            if let ModSource::CurseForge { project_id, file_id } = extra {
+                Some((*project_id, *file_id))
+            } else {
+                None
+            }
+        }).next()
+    }
 
     fn parse_mod_source(line: &str) -> ModSource {
         let mut tokens = line.split_whitespace();
