@@ -4,19 +4,16 @@ use serde_hex::{Compact, SerHex};
 use std::io;
 use std::path::Path;
 
-#[derive(Serialize, Deserialize, Debug, Default, Clone)]
+#[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(crate = "rocket::serde")]
 pub struct Registry {
     pub built_mods: Vec<ModEntry>,
     pub extra_mods: Vec<ModSource>,
+    pub updater: ModEntry
 }
 
 impl Registry {
     pub async fn generate(path: impl AsRef<Path>) -> io::Result<Self> {
-        if !path.as_ref().exists() {
-            return Ok(Self::default());
-        }
-
         let mut dirs = fs::read_dir(&path).await?;
         let mut files = vec![];
         loop {
@@ -37,6 +34,7 @@ impl Registry {
             .collect();
         let mods: Vec<_> = files.iter().filter(|file| file.ends_with(".jar")).collect();
         let mut built_mods = vec![];
+        let mut updater = None;
 
         for mod_file in mods {
             let asset_source = asset_sources
@@ -60,12 +58,17 @@ impl Registry {
             let mod_path = path.as_ref().join(mod_file);
             let mod_file_contents = fs::read(&mod_path).await?;
             let crc = crc32fast::hash(&mod_file_contents);
-
-            built_mods.push(ModEntry {
+            let entry = ModEntry {
                 file_name: mod_file.clone(),
                 crc,
                 asset_source,
-            })
+            };
+
+            if mod_file.starts_with("modpack-updater") {
+                updater = Some(entry);
+            } else {
+                built_mods.push(entry);
+            }
         }
 
         let extra_mods_list = path.as_ref().join("extra_mods.txt");
@@ -79,6 +82,7 @@ impl Registry {
         Ok(Self {
             built_mods,
             extra_mods,
+            updater: updater.expect("mod-updater jar file is required"),
         })
     }
     
