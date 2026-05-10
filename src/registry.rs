@@ -37,6 +37,10 @@ impl Registry {
         let mut updater = None;
 
         for mod_file in mods {
+            if mod_file.contains("fabric") {
+                continue;
+            }
+
             let asset_source = asset_sources
                 .iter()
                 .filter(|source| {
